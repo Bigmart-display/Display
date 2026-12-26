@@ -219,6 +219,12 @@ body.bgon #lHero{display:none}
 #cf i{position:absolute;width:9px;height:14px;border-radius:2px;animation:cfall 1.3s cubic-bezier(.15,.8,.3,1) forwards}
 #hCycle{border-radius:22px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+.emb #hOut{display:none!important}
+.emb #v-login .card,.emb #v-login .hint{display:none!important}
+.shellnote{display:none;background:#fff;border-radius:18px;padding:22px 16px;margin:14px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.1);font-size:15px;line-height:1.6;color:#5b4a4a}
+.shellnote b{color:#A32D2D}
+.emb #v-login .shellnote{display:block}
 </style>
 </head>
 <body>
@@ -235,6 +241,7 @@ body.bgon #lHero{display:none}
 <section id="v-login" class="view hide">
   <div id="lHero"><div class="bgph"></div><canvas id="lsnow"></canvas>
     <div class="lt2"><small>नमस्ते 👋</small><h1>BIG MART</h1><span>डिस्प्ले फोटो · स्टोर लॉगिन</span></div></div>
+  <div class="shellnote"><b>🔐 लॉगिन चाहिए</b><br>होम पेज पर ऊपर बाएँ <b>BM</b> आइकन से <b>LOGIN</b> करें, फिर वापस आएँ।</div>
   <div class="card">
     <label class="f">STORE ID / स्टोर चुनें</label>
     <select id="lStore"><option value="">-- स्टोर चुनें --</option></select>
@@ -306,6 +313,7 @@ body.bgon #lHero{display:none}
 <div id="busy" class="hide"><div class="spin"></div><p id="busyT"></p></div>
 <div id="toast" class="hide"></div>
 
+<script>try{ if (window.top !== window.self) document.documentElement.className += " emb"; }catch(e){ document.documentElement.className += " emb"; }</script>
 <script>
 /* ===== BIG MART DISPLAY CHECK - STORE APP v3.0 (new red look + tabs; weekly Wed-Tue, store remarks, ideal display, safe queue, undo, live camera, search, blur check) ===== */
 var $ = function (s) { return document.querySelector(s); };
