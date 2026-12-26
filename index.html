@@ -159,12 +159,73 @@ body.in .view{padding-bottom:96px}
 #tabs button.on{color:var(--red)}#tabs i{position:absolute;top:6px;left:56%;min-width:16px;height:16px;border-radius:8px;background:var(--red);color:#fff;font-size:11px;line-height:16px;font-style:normal;padding:0 4px}
 #toast{bottom:84px}
 @media(min-width:620px){body.in .hb{padding-left:calc(50% - 266px);padding-right:calc(50% - 266px)}#tabs{left:calc(50% - 280px);right:calc(50% - 280px);border:1px solid #E5E7EB;border-bottom:0;border-radius:16px 16px 0 0}}
+
+/* ===== v3.1 CREATIVE + ANIMATED (graphics only, logic unchanged) ===== */
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+:root{--red3:#E53935}
+@keyframes fup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes pop2{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes fillw{from{width:0}}
+@keyframes floaty{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-12px)}}
+@keyframes ken2{from{transform:scale(1)}to{transform:scale(1.13) translateY(-8px)}}
+@keyframes ringp{0%{box-shadow:0 0 0 0 rgba(200,16,46,.5)}100%{box-shadow:0 0 0 22px rgba(200,16,46,0)}}
+@keyframes camb{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+@keyframes sheen{from{transform:translateX(-120%)}to{transform:translateX(220%)}}
+@keyframes cfall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+.hb{overflow:hidden;background:linear-gradient(135deg,#D32F2F 0%,#9B0C23 100%)}
+.hb:before,.hb:after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.09);pointer-events:none;animation:floaty 7s ease-in-out infinite}
+.hb:before{width:150px;height:150px;right:-40px;top:-70px}
+.hb:after{width:90px;height:90px;right:90px;bottom:-50px;animation-delay:-3s}
+.hb>*{position:relative;z-index:1}
+.hb .mk{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:#fff;color:#C8102E;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.25);animation:pop2 .6s both}
+.card{animation:fup .55s both}
+#v-login .card{animation-delay:.12s}
+#lHero{position:relative;height:250px;border-radius:24px;overflow:hidden;margin-bottom:14px;background:linear-gradient(160deg,#D32F2F,#7a0a1d);box-shadow:0 12px 28px rgba(155,12,35,.35);animation:pop2 .7s both}
+#lHero .bgph{position:absolute;inset:-8%;background:url(storefront.jpg) 50% 18%/cover no-repeat;animation:ken2 16s ease-in-out infinite alternate}
+#lHero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,6,14,.45) 0%,rgba(60,6,14,0) 35%,rgba(60,6,14,.78) 100%)}
+#lsnow{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#lHero .lt2{position:absolute;z-index:3;left:18px;right:18px;bottom:14px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+#lHero .lt2 small{font-size:14px;font-weight:700}
+#lHero .lt2 h1{margin:0;font-size:30px;font-weight:800;letter-spacing:3px;line-height:1.1}
+#lHero .lt2 span{font-size:13px;opacity:.95;letter-spacing:.5px}
+body.bgon #lHero{display:none}
+#lBtn,.btn.g{position:relative;overflow:hidden}
+#lBtn:after,.btn.g:after{content:'';position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:sheen 2.8s ease-in-out infinite}
+.btn:active{transform:scale(.97)}
+#shoot{padding:20px;font-size:21px;letter-spacing:.5px;animation:ringp 1.8s ease-out infinite}
+.ring{background:conic-gradient(var(--rc,#C8102E) 0 calc(var(--p)*1%),#E5E7EB calc(var(--p)*1%) 100%);transition:--p 1.3s cubic-bezier(.2,.8,.2,1)}
+.ring b{animation:pop2 .6s .3s both}
+.dv{animation:fup .5s both;transition:transform .15s,box-shadow .15s}
+.dv:active{transform:scale(.98)}
+.dv .ic{flex:0 0 44px;width:44px;height:44px;border-radius:14px;color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.dv .pb i{animation:fillw 1.1s .25s cubic-bezier(.2,.8,.2,1) both}
+.th{animation:pop2 .4s both}
+.alert{animation:pop2 .45s both;border-left:5px solid var(--r)}
+.award{animation:pop2 .6s both}
+.chip{transition:transform .2s}
+#toast{animation:fup .3s both;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#tabs button.on:before{content:'';position:absolute;top:0;width:30px;height:3px;border-radius:0 0 4px 4px;background:var(--red)}
+#tabs button.on svg{animation:camb .8s}
+#tabs button svg{transition:transform .2s}
+#live .vf{position:absolute;inset:16% 9% 24%;pointer-events:none;border-radius:18px;
+  background:
+   linear-gradient(#fff,#fff) 0 0/34px 4px,linear-gradient(#fff,#fff) 0 0/4px 34px,
+   linear-gradient(#fff,#fff) 100% 0/34px 4px,linear-gradient(#fff,#fff) 100% 0/4px 34px,
+   linear-gradient(#fff,#fff) 0 100%/34px 4px,linear-gradient(#fff,#fff) 0 100%/4px 34px,
+   linear-gradient(#fff,#fff) 100% 100%/34px 4px,linear-gradient(#fff,#fff) 100% 100%/4px 34px;
+  background-repeat:no-repeat;opacity:.9}
+#live .sh{animation:ringp 1.6s ease-out infinite}
+#cf{position:fixed;left:0;top:0;width:100%;height:0;z-index:90;pointer-events:none;overflow:visible}
+#cf i{position:absolute;width:9px;height:14px;border-radius:2px;animation:cfall 1.3s cubic-bezier(.15,.8,.3,1) forwards}
+#hCycle{border-radius:22px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
 
 <div id="lbg"></div>
 <header class="hb">
+  <div class="mk">BM</div>
   <div class="t"><b id="hTitle">BIG MART · डिस्प्ले फोटो</b><small id="hSub"></small></div>
   <button id="hBell" class="bell hide" aria-label="HO की सूचना" onclick="goNotes()"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><i id="hBellN" class="hide"></i></button>
   <button id="hRef" class="hide">↻</button><button id="hOut" class="hide">लॉगआउट</button>
@@ -172,6 +233,8 @@ body.in .view{padding-bottom:96px}
 
 <!-- LOGIN -->
 <section id="v-login" class="view hide">
+  <div id="lHero"><div class="bgph"></div><canvas id="lsnow"></canvas>
+    <div class="lt2"><small>नमस्ते 👋</small><h1>BIG MART</h1><span>डिस्प्ले फोटो · स्टोर लॉगिन</span></div></div>
   <div class="card">
     <label class="f">STORE ID / स्टोर चुनें</label>
     <select id="lStore"><option value="">-- स्टोर चुनें --</option></select>
@@ -225,6 +288,7 @@ body.in .view{padding-bottom:96px}
 <input type="file" id="cam" accept="image/*" capture="environment" hidden>
 <div id="live" class="hide">
   <video id="lv" autoplay playsinline muted></video>
+  <div class="vf"></div>
   <div class="lt"><b id="lvT"></b><span id="lvP"></span></div>
   <div id="lvIw" class="hide" onclick="this.classList.toggle('big')"><img id="lvI" alt=""><small>आदर्श · टैप = बड़ा</small></div>
   <div class="warn hide" id="lvW">⚠ <span id="lvWt"></span><button id="lvWs">फिर भी सेव</button></div>
@@ -232,6 +296,7 @@ body.in .view{padding-bottom:96px}
   <div class="lb"><button class="lbtn" id="lvX">✕ बंद</button><button class="sh" id="lvS" aria-label="photo"></button><button class="lbtn" id="lvN">अगला ➡</button></div>
 </div>
 <div id="flash"></div>
+<div id="cf"></div>
 <div id="iv" class="hide">
   <div class="ivt"><b id="ivT">✅ आदर्श डिस्प्ले</b><span id="ivN"></span><button onclick="closeIv()">✕</button></div>
   <img id="ivI" alt="">
@@ -287,6 +352,42 @@ function isDone(u) { var s = stat(u); return s && s !== 'REJECT' && s !== 'REMAR
 function needs(u) { var s = stat(u); return !s || s === 'FIX' || s === 'REJECT' || s === 'REMARK'; }
 function uniq(a) { return a.filter(function (v, i) { return a.indexOf(v) === i; }).sort(); }
 function sortU(a) { return a.slice().sort(function (x, y) { return (x.seg + x.div + x.sect + x.depart).localeCompare(y.seg + y.div + y.sect + y.depart); }); }
+
+
+/* ---------- v3.1 graphics helpers ---------- */
+function animRing(pct, all) {
+  var r = document.querySelector('#hCycle .ring'); if (!r) return;
+  setTimeout(function () { r.style.setProperty('--p', pct); }, 60);
+  if (all) {
+    var k = 'cf_' + (HOME && HOME.cycle && HOME.cycle.label) + '_' + (SESS && SESS.code), d = store('cfd');
+    if (d !== k) { store('cfd', k, true); setTimeout(function () { burst(70); }, 700); }
+  }
+}
+function burst(n) {
+  var box = document.getElementById('cf'); if (!box) return;
+  var cols = ['#C8102E', '#F59E0B', '#16A34A', '#2563EB', '#F472B6', '#fff'], W = window.innerWidth;
+  for (var i = 0; i < (n || 40); i++) {
+    var e = document.createElement('i'), a = Math.random() * Math.PI * 2, v = 120 + Math.random() * 260;
+    e.style.left = (W / 2 + (Math.random() - .5) * 80) + 'px'; e.style.top = (window.innerHeight * 0.55) + 'px';
+    e.style.background = cols[i % cols.length];
+    e.style.setProperty('--dx', Math.cos(a) * v + 'px'); e.style.setProperty('--dy', (Math.sin(a) * v - 120) + 'px'); e.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+    box.appendChild(e); (function (x) { setTimeout(function () { x.remove(); }, 1500); })(e);
+  }
+}
+(function () {
+  var cv = document.getElementById('lsnow'); if (!cv) return;
+  var cx = cv.getContext('2d'), fl = [], W = 0, H = 0, i;
+  function size() { W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; }
+  size(); window.addEventListener('resize', size);
+  for (i = 0; i < 44; i++) fl.push({x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.6, v: .3 + Math.random() * .7, w: Math.random() * 6});
+  function f() {
+    if (document.hidden || !cv.offsetParent) { return requestAnimationFrame(f); }
+    cx.clearRect(0, 0, W, H); cx.fillStyle = 'rgba(255,255,255,.88)';
+    fl.forEach(function (p) { p.y += p.v / 90; p.w += .02; if (p.y > 1.02) { p.y = -.02; p.x = Math.random(); } cx.beginPath(); cx.arc((p.x + Math.sin(p.w) * .015) * W, p.y * H, p.r, 0, 6.3); cx.fill(); });
+    requestAnimationFrame(f);
+  }
+  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) requestAnimationFrame(f);
+})();
 
 /* ---------- GPS (pre-warmed so capture never waits) ---------- */
 function getPos() {
@@ -476,11 +577,11 @@ function renderTop() {
   var left = dayDiff(h.today, cy.deadline);
   var dl = (req && done >= req) ? '<b style="color:#157F3B">✔ सब फोटो पूरी</b>' : left > 0 ? '<b style="color:var(--a)">' + left + ' दिन बाकी</b>' : left === 0 ? '<b style="color:var(--r)">आज आखिरी दिन!</b>' : '<b style="color:var(--r)">डेडलाइन निकल गई</b>';
   var rc = pct >= 100 ? '#157F3B' : pct >= 60 ? '#65A30D' : pct >= 30 ? '#D97706' : '#C8102E';
-  $('#hCycle').innerHTML = '<div class="cy"><div class="ring" style="background:conic-gradient(' + rc + ' 0 ' + pct + '%,#E5E7EB ' + pct + '% 100%)"><div><b>' + pct + '%</b><small>पूरा</small></div></div>' +
+  $('#hCycle').innerHTML = '<div class="cy"><div class="ring" data-p="' + pct + '" style="--rc:' + rc + ';--p:0"><div><b>' + pct + '%</b><small>पूरा</small></div></div>' +
     '<div style="flex:1;min-width:0"><div class="k">' + esc(String(cy.label).replace(/^WEEK \| /, 'WEEK · ')) + '</div><div class="v">' + done + ' <span>/ ' + req + '</span></div>' +
     '<div style="font-size:14px;font-weight:700">आखिरी तारीख: ' + dLabel(cy.deadline) + ' · ' + dl + '</div>' +
     '<div class="mute">' + (req - done) + ' फोटो बाकी' + (h.cfg && h.cfg.weekly ? ' · हर बुधवार नई लिस्ट' : '') + '</div></div></div>';
-  renderDivs();
+  renderDivs(); animRing(pct, done >= req && req > 0);
   var al = u.filter(function (x) { var s = stat(x); return s === 'FIX' || s === 'REJECT'; });
   $('#hAlerts').innerHTML = al.map(function (x) {
     return '<div class="alert" onclick="pickUnit(\'' + encodeURIComponent(x.key) + '\')"><b>⚠ ' + (x.status === 'FIX' ? 'सुधार करें' : 'दोबारा फोटो लें') + ': ' + esc(lbl(x)) + '</b>' +
@@ -499,10 +600,10 @@ function renderDivs() {
   if (segs.indexOf(SEGV) < 0) SEGV = segs[0];
   var l = u.filter(function (x) { return x.seg === SEGV; }), divs = uniq(l.map(function (x) { return x.div; }));
   $('#hDivs').innerHTML = (segs.length > 1 ? '<div class="segs">' + segs.map(function (s) { return '<button class="' + (s === SEGV ? 'on' : '') + '" onclick="SEGV=\'' + esc(s) + '\';renderDivs()">' + esc(s) + '</button>'; }).join('') + '</div>' : '') +
-    divs.map(function (d) {
+    divs.map(function (d, di) {
       var dl = l.filter(function (x) { return x.div === d; }), dn = dl.filter(isDone).length, p = dl.length ? Math.round(dn * 100 / dl.length) : 0;
       var c = p >= 100 ? '#157F3B' : p >= 60 ? '#65A30D' : p >= 30 ? '#D97706' : '#C8102E', bad = dl.filter(function (x) { var s = stat(x); return s === 'FIX' || s === 'REJECT'; }).length;
-      return '<div class="dv" onclick="pickDiv(\'' + encodeURIComponent(SEGV) + '\',\'' + encodeURIComponent(d) + '\')"><div class="n"><b>' + esc(d) + '</b>' + (bad ? ' <span class="chip c-red">' + bad + ' सुधार</span>' : '') +
+      return '<div class="dv" style="animation-delay:' + (di * 70) + 'ms" onclick="pickDiv(\'' + encodeURIComponent(SEGV) + '\',\'' + encodeURIComponent(d) + '\')"><div class="ic" style="background:linear-gradient(135deg,' + c + ',' + c + 'cc)">' + esc(String(d).trim().charAt(0)) + '</div><div class="n"><b>' + esc(d) + '</b>' + (bad ? ' <span class="chip c-red">' + bad + ' सुधार</span>' : '') +
         '<div class="pb"><i style="width:' + p + '%;background:' + c + '"></i></div></div><div class="q">' + dn + '/' + dl.length + '</div>' +
         '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6270" stroke-width="2"><path d="m9 6 6 6-6 6"></path></svg></div>';
     }).join('');
@@ -899,7 +1000,7 @@ function liveShot() {
   stampImg(c, u, when).then(function (out) {
     if (out.q.dark || out.q.blur) { BAD = {u: u, when: when, out: out, pos: pos}; $('#lvWt').textContent = qText(out.q); $('#lvW').classList.remove('hide'); return; }
     $('#lvW').classList.add('hide'); BAD = null;
-    return keep(u, when, out, pos).then(liveTitle);
+    return keep(u, when, out, pos).then(function () { burst(18); liveTitle(); });
   });
 }
 
@@ -915,7 +1016,7 @@ $('#cam').addEventListener('change', function (e) {
   stamp(f, u, when).then(function (out) {
     busy();
     if ((out.q.dark || out.q.blur) && !confirm('⚠ ' + qText(out.q) + '\n\nOK = फिर भी सेव करें\nCancel = दोबारा फोटो लें')) return;
-    return keep(u, when, out, pos).then(function () { toast('✔ फोटो ' + nTot(u) + ' सेव — और लो या ➡ अगला डिपार्टमेंट', 'good'); });
+    return keep(u, when, out, pos).then(function () { burst(26); toast('✔ फोटो ' + nTot(u) + ' सेव — और लो या ➡ अगला डिपार्टमेंट', 'good'); });
   }).catch(function (err) { busy(); toast('फोटो नहीं बनी: ' + errMsg(err), 'bad'); });
 });
 
