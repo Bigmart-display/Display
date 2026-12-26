@@ -158,6 +158,7 @@ body.in .view{padding-bottom:96px}
 #tabs button{border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative}
 #tabs button.on{color:var(--red)}#tabs i{position:absolute;top:6px;left:56%;min-width:16px;height:16px;border-radius:8px;background:var(--red);color:#fff;font-size:11px;line-height:16px;font-style:normal;padding:0 4px}
 #toast{bottom:84px}
+@media(min-width:620px){body.in .hb{padding-left:calc(50% - 266px);padding-right:calc(50% - 266px)}#tabs{left:calc(50% - 280px);right:calc(50% - 280px);border:1px solid #E5E7EB;border-bottom:0;border-radius:16px 16px 0 0}}
 </style>
 </head>
 <body>
@@ -473,7 +474,7 @@ function renderTop() {
   renderAward();
   var h = HOME, u = h.units, cy = h.cycle, req = u.length, done = u.filter(isDone).length, pct = req ? Math.round(done * 100 / req) : 0;
   var left = dayDiff(h.today, cy.deadline);
-  var dl = left > 0 ? '<b style="color:var(--a)">' + left + ' दिन बाकी</b>' : left === 0 ? '<b style="color:var(--r)">आज आखिरी दिन!</b>' : '<b style="color:var(--r)">डेडलाइन निकल गई</b>';
+  var dl = (req && done >= req) ? '<b style="color:#157F3B">✔ सब फोटो पूरी</b>' : left > 0 ? '<b style="color:var(--a)">' + left + ' दिन बाकी</b>' : left === 0 ? '<b style="color:var(--r)">आज आखिरी दिन!</b>' : '<b style="color:var(--r)">डेडलाइन निकल गई</b>';
   var rc = pct >= 100 ? '#157F3B' : pct >= 60 ? '#65A30D' : pct >= 30 ? '#D97706' : '#C8102E';
   $('#hCycle').innerHTML = '<div class="cy"><div class="ring" style="background:conic-gradient(' + rc + ' 0 ' + pct + '%,#E5E7EB ' + pct + '% 100%)"><div><b>' + pct + '%</b><small>पूरा</small></div></div>' +
     '<div style="flex:1;min-width:0"><div class="k">' + esc(String(cy.label).replace(/^WEEK \| /, 'WEEK · ')) + '</div><div class="v">' + done + ' <span>/ ' + req + '</span></div>' +

@@ -14,6 +14,7 @@
 <base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&display=swap">
 <style>
 :root{--bg:#f4f5f7;--card:#fff;--ink:#111827;--mute:#6b7280;--line:#e5e7eb;--g:#16a34a;--r:#dc2626;--b:#2563eb;--a:#d97706;--dark:#111827}
 *{box-sizing:border-box}
@@ -104,6 +105,30 @@ body.bgon #login{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(6
 .swipe-hint{display:none}
 @media(max-width:900px){.swipe-hint{display:block;text-align:center;color:var(--mute);font-size:12px;margin-top:6px}.rv img{max-height:55vh}}
 .stk td{padding:6px 8px}
+/* ===== v3 LOOK (Bigmart red) ===== */
+:root{--red:#C8102E;--red2:#9B0C23;--dark:#14161A;--bg:#F4F5F7}
+html,body{font-family:'Mukta',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14.5px}
+header{background:#14161A;padding:10px 20px;min-height:56px}
+header b{font-size:17px;font-weight:800;display:flex;align-items:center;gap:10px}
+header b .lg{width:32px;height:32px;border-radius:8px;background:var(--red);display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+header select,header button{background:#1F232A;border-color:#3A3F47;border-radius:10px;padding:8px 12px;font-family:inherit;font-weight:600}
+header .xl{background:#157F3B!important;border-color:#157F3B!important}
+nav{padding:0 20px;gap:2px;top:56px}
+nav button{border-radius:0;padding:14px 14px 11px;font-weight:700;font-size:14px;border-bottom:3px solid transparent;font-family:inherit}
+nav button.on{background:none;color:var(--red);border-bottom-color:var(--red)}
+nav button:hover{color:var(--ink)}nav button.on:hover{color:var(--red)}
+#rvCnt{background:var(--red);color:#fff;border-radius:10px;padding:0 7px;font-size:12px}#rvCnt:empty{display:none}
+main{padding:20px}
+.card{border-radius:14px;padding:16px}
+h3{font-size:15px;font-weight:800}
+.kpi{border-radius:14px;padding:14px 16px}
+.kpi small{font-size:12px}.kpi div{font-size:30px;line-height:1.2}.kpi span{font-size:13px}
+table{font-size:14px}th{font-size:12px;padding:10px}td{padding:9px 10px}
+.pb{height:8px;border-radius:4px}
+.btn{border-radius:10px;font-family:inherit}
+.btn.r{background:var(--red)}
+input,select,textarea{border-radius:10px}
+.ph{border-radius:12px}
 </style>
 </head>
 <body>
@@ -114,13 +139,13 @@ body.bgon #login{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(6
   <div class="mute">ADMIN / AREA MANAGER LOGIN</div>
   <select id="who" style="width:100%;padding:12px;font-size:16px;margin-top:10px"><option value="">ADMIN / HO</option></select>
   <input type="password" id="pin" placeholder="PIN">
-  <button class="btn d" style="width:100%;padding:12px" id="pinBtn">LOGIN</button>
+  <button class="btn r" style="width:100%;padding:12px;font-size:15px" id="pinBtn">LOGIN</button>
   <div id="pinErr" style="color:var(--r);margin-top:8px"></div>
 </div>
 
 <div id="app" class="hide">
   <header>
-    <b>📸 BIG MART DISPLAY CHECK</b><span class="who" id="meName"></span><span class="sp"></span>
+    <b><span class="lg">B</span>BIG MART · DISPLAY CHECK</b><span class="who" id="meName"></span><span class="sp"></span>
     <button id="xlBtn" class="xl">⬇ EXCEL</button>
     <select id="cySel"></select>
     <button id="reload">↻ REFRESH</button>
@@ -317,7 +342,7 @@ function compute() {
   /* queue = this week + last week's still-pending photos (so a new week does not hide last week's review) */
   RQ = D.subs.concat((D.prev && D.prev.subs) || []).filter(function (x) { return (x.status === 'REVIEW PENDING' || x.status === 'FIXED - REVIEW') && x.fileId && S[x.code]; })
     .sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
-  $('#rvCnt').textContent = RQ.length ? '(' + RQ.length + ')' : '';
+  $('#rvCnt').textContent = RQ.length ? String(RQ.length) : '';
 }
 function stores() { return Object.keys(S).map(function (k) { return S[k]; }); }
 
