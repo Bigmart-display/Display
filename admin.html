@@ -129,12 +129,102 @@ table{font-size:14px}th{font-size:12px;padding:10px}td{padding:9px 10px}
 .btn.r{background:var(--red)}
 input,select,textarea{border-radius:10px}
 .ph{border-radius:12px}
+
+/* ===================== v3.19 NEW LOOK — phone = app, laptop = dashboard ===================== */
+:root{--sb:230px;--red2:#e0354f}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(18px,-14px)}100%{transform:translate(0,0)}}
+html,body{background:#f5f1f0}
+header{background:linear-gradient(120deg,#8f0c22,#C8102E 55%,#9B0C23)!important;box-shadow:0 4px 18px rgba(120,10,30,.35);overflow:hidden;position:sticky}
+header:before,header:after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.08);animation:drift 9s ease-in-out infinite;pointer-events:none}
+header:before{width:130px;height:130px;right:120px;top:-70px}header:after{width:70px;height:70px;left:42%;bottom:-40px;animation-delay:-4s}
+header>*{position:relative;z-index:1}
+header b .lg{width:38px;height:38px;border-radius:11px;background:#fff;color:#C8102E;font-weight:900;box-shadow:0 3px 10px rgba(0,0,0,.25);font-size:15px}
+header select,header button{background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.32)!important;color:#fff;transition:background .2s,transform .15s}
+header select option{color:#111}
+header button:hover{background:rgba(255,255,255,.3)!important}header button:active{transform:scale(.95)}
+header .xl{background:#15803d!important;border-color:rgba(255,255,255,.25)!important}
+.hc{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.who{opacity:.9}
+/* nav */
+nav{background:#fff;box-shadow:0 2px 10px rgba(60,20,20,.06)}
+nav button{display:inline-flex;align-items:center;gap:8px;transition:color .2s,background .2s}
+nav button i{font-style:normal;font-size:18px;line-height:1;transition:transform .25s}
+nav button .ls{display:none}
+nav button.on i{transform:scale(1.15)}
+/* cards / kpi */
+.card,.crow,.kpi{border-radius:16px!important;box-shadow:0 2px 12px rgba(60,20,20,.07)!important}
+.kpi{position:relative;overflow:hidden;animation:pop .5s both;transition:transform .2s,box-shadow .2s}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(60,20,20,.14)!important}
+.kpi:before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:var(--kc,#C8102E)}
+.kpi:nth-child(1){--kc:#16a34a}.kpi:nth-child(2){--kc:#2563eb;animation-delay:.05s}.kpi:nth-child(3){--kc:#7c3aed;animation-delay:.1s}.kpi:nth-child(4){--kc:#d97706;animation-delay:.15s}.kpi:nth-child(5){--kc:#C8102E;animation-delay:.2s}.kpi:nth-child(6){--kc:#dc2626;animation-delay:.25s}.kpi:nth-child(7){--kc:#0891b2;animation-delay:.3s}.kpi:nth-child(8){--kc:#64748b;animation-delay:.35s}
+.kpi div{font-weight:900}
+main>section>*{animation:up .45s both}main>section>*:nth-child(2){animation-delay:.06s}main>section>*:nth-child(3){animation-delay:.12s}
+th{background:#f6efee!important;color:#5b4a4a;letter-spacing:.4px}
+tbody tr:nth-child(even) td{background:#fcf9f8}
+tr.click{transition:background .15s}tr.click:hover{background:#fff4f2!important}
+.pb{background:#f0e8e6;height:10px}.pb i{transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.btn{transition:transform .15s,box-shadow .2s}.btn:active{transform:scale(.96)}
+.btn.r{background:linear-gradient(135deg,#e0354f,#9B0C23);box-shadow:0 5px 14px rgba(200,16,46,.3)}
+.ph{transition:transform .2s,box-shadow .2s}.ph:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.18)}
+#modal .box{border-radius:18px;animation:pop .25s both}
+.chip{font-weight:800}
+/* login */
+html:has(body:not(.bgon) #login:not(.hide)){background:linear-gradient(150deg,#7a0a1d,#C8102E 60%,#8f0c22) fixed}
+body:has(#login:not(.hide)){background:transparent}
+body:has(#login:not(.hide)):not(.bgon):before{content:'';position:fixed;width:340px;height:340px;left:-90px;top:-80px;border-radius:50%;background:rgba(255,255,255,.08);animation:drift 11s ease-in-out infinite}
+#login{position:relative;border-radius:22px;padding:30px 22px 22px;margin:14vh auto 0;width:min(92vw,400px);max-width:none;box-shadow:0 20px 50px rgba(0,0,0,.4);animation:pop .5s both}
+#login .lgm{width:62px;height:62px;border-radius:18px;margin:-62px auto 12px;background:#fff;color:#C8102E;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;box-shadow:0 8px 20px rgba(0,0,0,.3);border:4px solid #C8102E}
+#login h2{text-align:center;color:#C8102E;font-weight:900;letter-spacing:.5px}
+#login .mute{text-align:center}
+#login #pinBtn{border-radius:12px;border:0}
+/* ===== PHONE (<900px): app jaisa, neeche tab bar ===== */
+@media(max-width:899px){
+  header{padding:10px 12px;gap:8px}
+  header b{font-size:15px}
+  .hc{width:100%;flex-wrap:wrap;gap:6px}
+  .hc select{max-width:100%;flex:1 1 150px}
+  header select,header button{padding:7px 10px;font-size:12.5px}
+  main{padding:12px 10px calc(92px + env(safe-area-inset-bottom))}
+  .kpis{grid-template-columns:repeat(2,1fr)!important}
+  .kpi div{font-size:26px}
+  nav{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;z-index:30;padding:6px 2px calc(6px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;box-shadow:0 -6px 22px rgba(60,20,20,.18);justify-content:space-around;overflow:visible;border:0;gap:0}
+  nav button{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;padding:7px 1px 6px!important;font-size:9px!important;letter-spacing:0;border-radius:13px;border-bottom:0!important;position:relative}
+  nav button i{font-size:20px}
+  nav button .lf{display:none}nav button .ls{display:inline}
+  nav button.on{background:linear-gradient(135deg,#e0354f,#9B0C23);color:#fff!important;transform:translateY(-6px);box-shadow:0 8px 16px rgba(200,16,46,.45)}
+  nav button.hide{display:none!important}
+  #rvCnt{position:absolute;top:1px;right:4px;font-size:9px;padding:0 5px}
+  #toast{bottom:100px;right:10px;left:10px;max-width:none}
+}
+/* ===== LAPTOP (>=900px): side menu + bada dashboard ===== */
+@media(min-width:900px){
+  header{height:66px;padding:0 28px;flex-wrap:nowrap}
+  header b{font-size:19px}
+  nav{position:fixed!important;left:0;top:66px!important;bottom:0;width:var(--sb);z-index:20;flex-direction:column;gap:6px;padding:18px 12px;overflow-y:auto;background:linear-gradient(180deg,#2a1a1a,#1d1313);box-shadow:4px 0 18px rgba(0,0,0,.18);border:0}
+  nav button{padding:13px 14px!important;border-radius:12px;border-bottom:0!important;color:#d7c6c6;font-size:13.5px!important;letter-spacing:.4px;justify-content:flex-start;position:relative}
+  nav button i{width:26px;text-align:center;font-size:20px}
+  nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+  nav button.on{background:linear-gradient(135deg,#e0354f,#9B0C23);color:#fff!important}
+  nav button.on:before{content:'';position:absolute;left:-12px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:#fff}
+  nav button.on:hover{color:#fff!important}
+  nav button.hide{display:none!important}
+  #rvCnt{margin-left:auto;background:#fff;color:#C8102E}
+  main{max-width:none;margin:0;padding:24px 32px 60px calc(var(--sb) + 28px)}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important}
+  .kpi{padding:18px 18px}.kpi div{font-size:34px}
+  .gal{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <div id="lbg"></div>
 <div id="login" class="hide">
+  <div class="lgm">BM</div>
   <h2 style="margin:0">BIG MART DISPLAY CHECK</h2>
   <div class="mute">ADMIN / AREA MANAGER LOGIN</div>
   <select id="who" style="width:100%;padding:12px;font-size:16px;margin-top:10px"><option value="">ADMIN / HO</option></select>
@@ -146,20 +236,22 @@ input,select,textarea{border-radius:10px}
 <div id="app" class="hide">
   <header>
     <b><span class="lg">B</span>BIG MART · DISPLAY CHECK</b><span class="who" id="meName"></span><span class="sp"></span>
+    <div class="hc">
     <button id="xlBtn" class="xl">⬇ EXCEL</button>
     <select id="cySel"></select>
     <button id="reload">↻ REFRESH</button>
     <button id="sheetBtn">📄 SHEET</button>
     <button id="outBtn">LOGOUT</button>
+    </div>
   </header>
   <nav id="nav">
-    <button data-t="dash" class="on">DASHBOARD</button>
-    <button data-t="review">REVIEW <span id="rvCnt"></span></button>
-    <button data-t="gallery">GALLERY</button>
-    <button data-t="stores">STORES</button>
-    <button data-t="cmp">🕘 OLD vs NEW</button>
-    <button data-t="ideal">✅ IDEAL</button>
-    <button data-t="settings">SETTINGS</button>
+    <button data-t="dash" class="on"><i>📊</i><span class="lf">DASHBOARD</span><span class="ls">DASH</span></button>
+    <button data-t="review"><i>🔍</i><span class="lf">REVIEW</span><span class="ls">REVIEW</span> <span id="rvCnt"></span></button>
+    <button data-t="gallery"><i>🖼️</i><span class="lf">GALLERY</span><span class="ls">PHOTOS</span></button>
+    <button data-t="stores"><i>🏬</i><span class="lf">STORES</span><span class="ls">STORES</span></button>
+    <button data-t="cmp"><i>🕘</i><span class="lf">OLD vs NEW</span><span class="ls">OLD/NEW</span></button>
+    <button data-t="ideal"><i>✅</i><span class="lf">IDEAL</span><span class="ls">IDEAL</span></button>
+    <button data-t="settings"><i>⚙️</i><span class="lf">SETTINGS</span><span class="ls">SET</span></button>
   </nav>
   <main>
     <section id="t-dash"></section>
