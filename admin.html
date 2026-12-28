@@ -252,6 +252,7 @@ body:has(#login:not(.hide)):not(.bgon):before{content:'';position:fixed;width:34
     <button data-t="cmp"><i>🕘</i><span class="lf">OLD vs NEW</span><span class="ls">OLD/NEW</span></button>
     <button data-t="ideal"><i>✅</i><span class="lf">IDEAL</span><span class="ls">IDEAL</span></button>
     <button data-t="vm"><i>🎨</i><span class="lf">VM THEME</span><span class="ls">VM</span></button>
+    <button data-t="discount"><i>💸</i><span class="lf">DISCOUNT</span><span class="ls">DISC</span></button>
     <button data-t="settings"><i>⚙️</i><span class="lf">SETTINGS</span><span class="ls">SET</span></button>
   </nav>
   <main>
@@ -262,6 +263,7 @@ body:has(#login:not(.hide)):not(.bgon):before{content:'';position:fixed;width:34
     <section id="t-cmp" class="hide"></section>
     <section id="t-ideal" class="hide"></section>
     <section id="t-vm" class="hide"></section>
+    <section id="t-discount" class="hide"></section>
     <section id="t-settings" class="hide"></section>
   </main>
 </div>
@@ -464,9 +466,9 @@ function boot(cid) {
     D = d; compute(); bgOff(); $('#app').classList.remove('hide'); busy(false);
     var am = D.role !== 'A';
     $('#meName').textContent = am ? '· AM: ' + D.me + ' (' + D.stores.length + ' stores)' : '';
-    document.querySelectorAll('#nav button[data-t=stores],#nav button[data-t=settings],#nav button[data-t=ideal],#nav button[data-t=vm]').forEach(function (b) { b.classList.toggle('hide', am); });
+    document.querySelectorAll('#nav button[data-t=stores],#nav button[data-t=settings],#nav button[data-t=ideal],#nav button[data-t=vm],#nav button[data-t=discount]').forEach(function (b) { b.classList.toggle('hide', am); });
     $('#sheetBtn').classList.toggle('hide', !D.sheetUrl);
-    if (am && (TAB === 'stores' || TAB === 'settings' || TAB === 'ideal' || TAB === 'vm')) TAB = 'dash';
+    if (am && (TAB === 'stores' || TAB === 'settings' || TAB === 'ideal' || TAB === 'vm' || TAB === 'discount')) TAB = 'dash';
     $('#cySel').innerHTML = D.cycles.map(function (c) { return '<option value="' + c.id + '"' + (c.id === D.cycle.id ? ' selected' : '') + '>' + esc(c.label) + (c.id === D.current ? ' (CURRENT)' : '') + '</option>'; }).join('');
     renderTab();
   }).catch(fail);
@@ -537,10 +539,10 @@ function stores() { return Object.keys(S).map(function (k) { return S[k]; }); }
 function setTab(t) {
   TAB = t;
   document.querySelectorAll('#nav button').forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); });
-  ['dash', 'review', 'gallery', 'stores', 'cmp', 'ideal', 'vm', 'settings'].forEach(function (x) { $('#t-' + x).classList.toggle('hide', x !== t); });
+  ['dash', 'review', 'gallery', 'stores', 'cmp', 'ideal', 'vm', 'discount', 'settings'].forEach(function (x) { $('#t-' + x).classList.toggle('hide', x !== t); });
   renderTab();
 }
-function renderTab() { ({dash: rDash, review: rReview, gallery: rGallery, stores: rStores, cmp: rCmp, ideal: rIdeal, vm: function () { window.rVM(); }, settings: rSettings})[TAB](); }
+function renderTab() { ({dash: rDash, review: rReview, gallery: rGallery, stores: rStores, cmp: rCmp, ideal: rIdeal, vm: function () { window.rVM(); }, discount: function () { window.rDC(); }, settings: rSettings})[TAB](); }
 
 /* ---------- DASHBOARD ---------- */
 function rDash() {
@@ -1654,6 +1656,339 @@ V('#t-vm').addEventListener('click',function(e){
       busy(true);var o={id:t.id,type:t.type,title:t.title,desc:t.desc,refs:t.refs,due:t.due,stores:t.stores==='ALL'?'ALL':t.stores.split('|'),points:t.points,min:t.min,closed:cl};
       vcall('vmAdminSave',VP,o).then(function(){busy(false);toast(cl?'🔒 बंद हो गया':'🔓 चालू हो गया');OV=null;board()}).catch(vfail)},null,{yes:cl?'बंद करें':'चालू करें',no:'नहीं',title:cl?'काम बंद?':'काम चालू?'})}
   else if(a==='del'){bmConfirm('"'+t.title+'" पूरा हटाएँ? सभी स्टोर्स का भेजा हुआ डेटा भी हट जाएगा।',function(){busy(true);vcall('vmAdminDelete',VP,t.id).then(function(){busy(false);toast('हटा दिया');CUR='';BD=null;OV=null;window.rVM()}).catch(vfail)},null,{yes:'हाँ हटाएँ',no:'नहीं',title:'पक्का हटाएँ?'})}
+});
+})();
+</script>
+
+<style id="dc-css">
+#t-discount{--dn:#0A2A5E;--db:#1565C0;--dr:#E53935}
+@keyframes dcup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes dcg{0%{background-position:0 50%}100%{background-position:200% 50%}}
+@keyframes dcsn{0%{transform:translate3d(0,-10%,0)}100%{transform:translate3d(var(--dx,14px),120%,0)}}
+@keyframes dcsw{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes dcgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.dchd{background:linear-gradient(120deg,#0A2A5E,#1565C0,#0288D1,#0A2A5E);background-size:300% 100%;animation:dcg 10s linear infinite;color:#fff;border-radius:18px;padding:16px 18px;margin-bottom:14px;position:relative;overflow:hidden;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.dchd h2{margin:0;font-size:20px;font-weight:900;letter-spacing:.5px;position:relative}
+.dchd p{margin:2px 0 0;font-size:12.5px;opacity:.92;position:relative}
+.dchd .gr{flex:1}
+.dchd .sn{position:absolute;top:-6px;color:#fff;opacity:.75;pointer-events:none;animation:dcsn linear infinite;line-height:1}
+.dchd .tg{position:absolute;right:18px;top:-4px;width:46px;transform-origin:23px 0;animation:dcsw 3.2s ease-in-out infinite;pointer-events:none}
+.dchd .btn{background:rgba(255,255,255,.2)!important;color:#fff!important;box-shadow:none!important;position:relative}
+.dchd .btn.gold{background:#FFC93C!important;color:#3b2a00!important}
+.dcsub{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.dcsub button{border:2px solid #d6e4f7;background:#fff;border-radius:22px;padding:8px 16px;font-weight:800;font-size:13px;cursor:pointer;color:#0A2A5E;font-family:inherit;transition:.2s}
+.dcsub button.on{background:#0A2A5E;color:#fff;border-color:#0A2A5E}
+.dcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.dcu{background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 12px rgba(10,42,94,.1);animation:dcup .45s both;border-top:5px solid #1565C0;position:relative}
+.dcu.cl{opacity:.6;border-top-color:#94a3b8}
+.dcu h4{margin:0;font-size:16px;font-weight:900;color:#0A2A5E}
+.dcu small{color:#64748b;font-size:12px}
+.dcu .bar{height:12px;border-radius:7px;background:#e6eef9;overflow:hidden;margin:12px 0 6px}
+.dcu .bar i{display:block;height:100%;background:linear-gradient(90deg,#1565C0,#29B6F6);transform-origin:left;animation:dcgrow 1s both}
+.dcu .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.dcu .row .btn{padding:6px 10px;font-size:12px}
+.dcstar{position:absolute;right:12px;top:12px;background:#FFC93C;color:#3b2a00;font-weight:900;font-size:11px;border-radius:10px;padding:2px 9px}
+.dcdrop{border:3px dashed #9db8e0;border-radius:16px;padding:22px;text-align:center;background:#f3f8ff;cursor:pointer;position:relative}
+.dcdrop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.dcsc{overflow:auto;max-height:70vh;border-radius:14px;background:#fff;box-shadow:0 2px 12px rgba(10,42,94,.08)}
+.dcsc table{border-collapse:separate;border-spacing:0;font-size:12.5px;width:max-content;min-width:100%}
+.dcsc th{background:#0A2A5E!important;color:#fff!important;padding:8px 7px;text-align:center;position:sticky;top:0;z-index:2;white-space:nowrap}
+.dcsc td{padding:5px 6px;border-bottom:1px solid #eef2f8;text-align:center;white-space:nowrap}
+.dcsc th:first-child,.dcsc td:first-child{position:sticky;left:0;z-index:3;text-align:left;background:#fff;font-weight:800;min-width:150px}
+.dcsc th:first-child{background:#0A2A5E!important;z-index:4}
+.dcsc td.c{cursor:pointer;font-weight:800;min-width:52px;transition:filter .15s}
+.dcsc td.c:hover{filter:brightness(.92)}
+.h4{background:#bbf7d0;color:#14532d}.h3{background:#d9f99d;color:#365314}.h2{background:#fde68a;color:#78350f}.h1{background:#fecaca;color:#7f1d1d}.h0{background:#fee2e2;color:#991b1b}.hn{background:#e0f2fe;color:#075985}.hx{background:#f1f5f9;color:#94a3b8}
+.dclead{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.dclead span{background:#fff;border-radius:12px;padding:6px 12px;font-size:12.5px;font-weight:800;box-shadow:0 1px 6px rgba(10,42,94,.1)}
+.dclead .t{border-left:5px solid #16a34a}.dclead .b{border-left:5px solid #dc2626}
+.dcin{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+.dcfl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.dcnote{background:#fff8e1;border-left:5px solid #FFC93C;border-radius:10px;padding:9px 12px;font-size:12.5px;margin:8px 0}
+.dcerr{background:#fee2e2;border-left:5px solid #dc2626;border-radius:10px;padding:9px 12px;font-size:12.5px;margin:8px 0;color:#7f1d1d}
+.dcpg{height:14px;border-radius:8px;background:#e6eef9;overflow:hidden;margin:8px 0}.dcpg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1565C0,#29B6F6);transition:width .3s}
+.dcld{text-align:center;padding:40px;color:#64748b;font-weight:700}
+</style>
+<script>
+(function(){
+var DAPI=window.BM_VM_API||'https://script.google.com/macros/s/AKfycbwOEUIPN5NWuvRR1IutNMq5nZn_WOfBylRg2270iV4MC0kJwp6LR0nUDi-35O6hBXFzMA/exec';
+var DP='',SUB='sheets',OV=null,SL=null,HUP='',HU=null,PARSED=null;
+try{DP=sessionStorage.getItem('bmvm_ap')||''}catch(e){}
+function Q(s){return document.querySelector(s)}
+function dcall(fn){
+  var a=[].slice.call(arguments,1),ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},120000);
+  return fetch(DAPI,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:a}),redirect:'follow',signal:ctl.signal})
+   .then(function(r){clearTimeout(tm);if(!r.ok)throw new Error('Server '+r.status);return r.json()})
+   .then(function(o){if(o&&o.ok)return o.data;throw new Error((o&&o.error)||'Server error')});
+}
+function dem(e){var m=String((e&&e.message)||e||'').replace(/^(Error|Exception):\s*/i,'');if(/abort|fetch|network|Failed|Load failed/i.test(m))return 'नेट चेक करें';return m.replace(/^LOGIN:\s*/,'')}
+function dfail(e){busy(false);var m=dem(e);if(/पासवर्ड गलत/.test(m)){DP='';try{sessionStorage.removeItem('bmvm_ap')}catch(x){}OV=null;window.rDC()}toast(m,1)}
+function pn(s){return String(s||'').replace(/^BIG MART-\s*/i,'')}
+function dshort(s){var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],p=String(s).split('-');return (+p[2])+' '+M[+p[1]-1]}
+function ld(){if(window.XLSX)return Promise.resolve(window.XLSX);if(typeof loadXlsx==='function')return loadXlsx();return new Promise(function(res,rej){var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=function(){window.XLSX?res(window.XLSX):rej(new Error('xlsx'))};sc.onerror=function(){rej(new Error('xlsx'))};document.head.appendChild(sc)})}
+function snow(n){var s='';for(var i=0;i<n;i++)s+='<i class="sn" style="left:'+(Math.random()*100)+'%;font-size:'+(8+Math.random()*11)+'px;animation-duration:'+(5+Math.random()*6)+'s;animation-delay:-'+(Math.random()*8)+'s;--dx:'+Math.round(Math.random()*40-20)+'px">'+(Math.random()<.5?'❄':'✦')+'</i>';return s}
+var TAG='<svg class="tg" viewBox="0 0 84 104" aria-hidden="true"><line x1="42" y1="0" x2="42" y2="22" stroke="#fff" stroke-width="3"/><path d="M42 18l26 14v62a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8V32z" fill="#E53935"/><circle cx="42" cy="34" r="5" fill="#EAF4FF"/><text x="42" y="68" text-anchor="middle" font-size="26" font-weight="900" fill="#fff" font-family="system-ui">%</text></svg>';
+function hdr(title,sub,btns){return '<div class="dchd">'+snow(14)+TAG+'<div style="position:relative"><h2>'+title+'</h2><p>'+sub+'</p></div><div class="gr"></div><div style="position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-right:50px">'+btns+'</div></div>'}
+function tabs(){return '<div class="dcsub">'+[['sheets','📤 SHEETS & UPLOAD'],['hunt','🔎 STOCK ढूँढना'],['sale','📈 SALE TRACK']].map(function(x){return '<button class="'+(SUB===x[0]?'on':'')+'" data-dc="sub" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
+/* ===== main ===== */
+window.rDC=function(){
+  var el=Q('#t-discount');
+  if(!DP){el.innerHTML='<div class="vmlogin" style="max-width:360px;margin:30px auto;text-align:center"><div class="card" style="padding:24px"><div style="font-size:44px">🔐</div><h2 style="margin:6px 0">DISCOUNT LOGIN</h2><p style="color:#6b7280;font-size:13px;margin:0 0 14px">ADMIN पासवर्ड लिखें (वही जो VM / Checklist ADMIN का है)</p><input type="password" id="dcpw" class="dcin" placeholder="ADMIN पासवर्ड" style="text-align:center;font-size:17px"><button class="btn b" id="dcgo" style="width:100%;margin-top:10px;padding:12px">LOGIN</button></div></div>';
+    var go=function(){var p=Q('#dcpw').value.trim();if(!p)return;busy(true);dcall('discAdminLogin',p).then(function(){DP=p;try{sessionStorage.setItem('bmvm_ap',p)}catch(e){}busy(false);window.rDC()}).catch(dfail)};
+    Q('#dcgo').onclick=go;Q('#dcpw').onkeydown=function(e){if(e.key==='Enter')go()};return}
+  if(!OV){el.innerHTML='<div class="dcld">लोड हो रहा है…</div>';dcall('discAdminOverview',DP).then(function(o){OV=o;if(!HUP||!o.ups.some(function(u){return u.id===HUP}))HUP=o.ups.length?o.ups[0].id:'';window.rDC()}).catch(dfail);return}
+  if(SUB==='sheets')vSheets();else if(SUB==='hunt')vHunt();else vSale();
+};
+function refresh(){OV=null;HU=null;SL=null;window.rDC()}
+/* ===== SHEETS ===== */
+function vSheets(){
+  var el=Q('#t-discount'),U=OV.ups.filter(function(u){return u.status!=='DELETED'}),act=U.filter(function(u){return u.status==='ACTIVE'});
+  var q=0,f=0;if(act[0]){q=act[0].qty;f=act[0].found}
+  var h=hdr('💸 DISCOUNT WORKING','डिस्काउंट शीट अपलोड · स्टॉक ढूँढना · सेल ट्रैक — सब यहीं से','<button class="btn" data-dc="tpl">⬇ TEMPLATE</button><button class="btn gold" data-dc="new">＋ नई शीट अपलोड</button><button class="btn" data-dc="ref" title="रिफ्रेश">⟳</button>')+tabs();
+  h+='<div class="kpis"><div class="kpi"><small>चालू शीट</small><div>'+act.length+'</div><span>स्टोर्स को दिख रही हैं</span></div><div class="kpi"><small>नई शीट (स्टॉक pcs)</small><div>'+(act[0]?act[0].qty.toLocaleString('en-IN'):0)+'</div><span>'+(act[0]?esc(dshort(act[0].date)):'—')+'</span></div><div class="kpi"><small>मिल गए</small><div>'+(q?Math.round(f*100/q):0)+'%</div><span>'+f.toLocaleString('en-IN')+' pcs</span></div><div class="kpi"><small>स्टोर कवर</small><div>'+(act[0]?act[0].cover:0)+'/'+OV.stores.length+'</div><span>नई शीट में</span></div></div>';
+  if(!U.length)h+='<div class="card" style="text-align:center;padding:40px"><div style="font-size:46px">❄️</div><b>अभी कोई डिस्काउंट शीट नहीं</b><p style="color:#6b7280">ऊपर "⬇ TEMPLATE" से फॉर्मेट लें, भरें और "＋ नई शीट अपलोड" करें।</p></div>';
+  else h+='<div class="dcg">'+U.map(function(u,i){var p=u.qty?Math.round(u.found*100/u.qty):0;
+    return '<div class="dcu'+(u.status!=='ACTIVE'?' cl':'')+'" style="animation-delay:'+(i*.05)+'s">'+(u.base?'<span class="dcstar">⭐ SALE BASELINE</span>':'')+'<h4>'+esc(dshort(u.date))+' — '+esc(u.label)+'</h4><small>'+(u.status==='ACTIVE'?'चालू':'बंद')+' · '+u.rows.toLocaleString('en-IN')+' पंक्तियाँ · '+u.cover+' स्टोर · '+u.qty.toLocaleString('en-IN')+' pcs</small><div class="bar"><i style="width:'+p+'%"></i></div><small><b>'+p+'%</b> मिले ('+u.found.toLocaleString('en-IN')+' pcs)'+(u.nf?' · <span style="color:#dc2626">'+u.nf+' नहीं मिला</span>':'')+'</small><div class="row"><button class="btn b" data-dc="hunt" data-id="'+u.id+'">🔎 HUNT देखो</button>'+(u.status==='ACTIVE'&&!u.base?'<button class="btn" data-dc="base" data-id="'+u.id+'">⭐ BASELINE बनाओ</button>':'')+'<button class="btn" data-dc="st" data-id="'+u.id+'" data-v="'+(u.status==='ACTIVE'?'CLOSED':'ACTIVE')+'">'+(u.status==='ACTIVE'?'⏸ बंद करो':'▶ दोबारा चालू')+'</button><button class="btn r" data-dc="del" data-id="'+u.id+'">🗑</button></div></div>'}).join('')+'</div>';
+  h+='<div class="dcnote" style="margin-top:14px">⭐ <b>SALE BASELINE</b> = वह शीट जिसका स्टॉक (CL-STK) सेल ट्रैक में इस्तेमाल होता है। पहली शीट अपने-आप बेसलाइन होती है।<br>नई तारीख की शीट अपलोड करने पर पुरानी शीट स्टोर को दिखती रहती है (तारीख-वार)।</div>';
+  el.innerHTML=h;
+}
+var HDRALIAS={site:['SITENAME','SITE','STORE','STORENAME'],ic:['ICODE','ITEMCODE','ARTICLE','ARTICLECODE'],div:['DIV','DIVISION'],sect:['SECT','SECTION'],dep:['DEPART','DEPARTMENT','DEPT'],brand:['CAT2'],design:['CAT3'],size:['CAT5'],lot:['CAT6'],des1:['DES1'],col:['DES2','COLOUR','COLOR'],fab:['DES4','FABRIC'],rsp:['RSP','MRP'],cost:['LASTINRATE','COST','LASTRATE'],off:['OFFERPRICE','OFFER','OFFERRATE'],qty:['STORECLOSINGSTOCKQNTY','CLSTKQNTY','CLSTK','CLOSINGSTOCK','STOCK','QTY','QNTY'],bc:['BARCODE','EAN']};
+var HORD=['site','ic','div','sect','dep','brand','design','size','lot','des1','col','fab','rsp','cost','off','qty','bc'];
+function nrm(s){return String(s==null?'':s).toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function parseUpload(wb){
+  var best=null;
+  wb.SheetNames.forEach(function(sn){
+    var rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:'',raw:true});
+    for(var i=0;i<Math.min(rows.length,12);i++){
+      var map={},hit=0;
+      rows[i].forEach(function(c,j){var n=nrm(c);if(!n)return;Object.keys(HDRALIAS).forEach(function(k){if(map[k]==null&&HDRALIAS[k].indexOf(n)>=0){map[k]=j;hit++}})});
+      if(map.site!=null&&map.ic!=null&&(!best||hit>best.hit))best={sn:sn,hr:i,map:map,rows:rows,hit:hit};
+    }
+  });
+  if(!best)throw new Error('SITENAME और ICODE कॉलम नहीं मिले — TEMPLATE वाला फॉर्मेट इस्तेमाल करें');
+  var miss=['rsp','off','qty','sect'].filter(function(k){return best.map[k]==null});
+  if(miss.length)throw new Error('ये कॉलम नहीं मिले: '+miss.map(function(k){return {rsp:'RSP',off:'OFFER PRICE',qty:'STORE CLOSING STOCK QNTY',sect:'SECT'}[k]}).join(', '));
+  var out=[];
+  for(var r=best.hr+1;r<best.rows.length;r++){
+    var x=best.rows[r],site=x[best.map.site],ic=x[best.map.ic];
+    if(String(site).trim()===''||String(ic).trim()==='')continue;
+    out.push(HORD.map(function(k){var v=best.map[k]==null?'':x[best.map[k]];return v==null?'':v}));
+  }
+  var stores={};out.forEach(function(r){stores[String(r[0]).trim().toUpperCase()]=(stores[String(r[0]).trim().toUpperCase()]||0)+1});
+  var qty=0;out.forEach(function(r){qty+=Number(r[15])||0});
+  return {rows:out,sheet:best.sn,stores:stores,qty:qty,cols:Object.keys(best.map).length,noBc:best.map.bc==null};
+}
+function newSheet(){
+  PARSED=null;var today=OV.today;
+  openM('<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><h2 style="margin:0;flex:1">＋ नई डिस्काउंट शीट</h2><button class="btn" onclick="closeM()">✕</button></div><div class="dcfl"><div><label style="font-size:12px;font-weight:700">शीट की तारीख</label><input type="date" id="dcdt" class="dcin" value="'+today+'"></div><div><label style="font-size:12px;font-weight:700">नाम (लेबल)</label><input id="dclb" class="dcin" maxlength="40" placeholder="जैसे: UPDATED 25 DEC"></div></div><div class="dcdrop" style="margin-top:12px"><input type="file" id="dcfile" accept=".xlsx,.xls,.csv"><div style="font-size:34px">📄</div><b>Excel / CSV चुनें</b><div style="font-size:12px;color:#64748b">SITENAME · ICODE · DIV · SECT · DEPART · CAT-2 · CAT-3 · CAT-5 · CAT-6 · DES-1 · DES-2 · DES-4 · RSP · LAST IN RATE · OFFER PRICE · STORE CLOSING STOCK QNTY</div></div><div id="dcpv"></div><div id="dcpgw" class="hide"><div class="dcpg"><i id="dcpgb"></i></div><div id="dcpgt" style="font-size:12.5px;font-weight:700;text-align:center"></div></div><button class="btn b hide" id="dcup" style="width:100%;margin-top:12px;padding:12px;font-size:15px">⬆ अपलोड करो</button>');
+  Q('#dcfile').onchange=function(){var f=this.files[0];if(!f)return;var pv=Q('#dcpv');pv.innerHTML='<div class="dcld" style="padding:16px">फ़ाइल पढ़ रहा हूँ…</div>';Q('#dcup').classList.add('hide');
+    ld().then(function(){return f.arrayBuffer()}).then(function(buf){var wb=XLSX.read(buf,{type:'array'});PARSED=parseUpload(wb);
+      var st=Object.keys(PARSED.stores).sort(),unk=st.filter(function(s){return !matchStore(s)});
+      pv.innerHTML='<div class="dcnote">✅ <b>'+PARSED.rows.length.toLocaleString('en-IN')+'</b> पंक्तियाँ · <b>'+st.length+'</b> स्टोर · <b>'+PARSED.qty.toLocaleString('en-IN')+'</b> pcs (शीट: '+esc(PARSED.sheet)+')'+(PARSED.noBc?'<br>BARCODE कॉलम नहीं है — स्टोर ICODE से ही स्कैन/सर्च करेगा (टैग का बारकोड = ICODE होना चाहिए)।':'')+'</div>'+(unk.length?'<div class="dcerr">⚠ इन स्टोर नामों का मिलान नहीं हुआ (इनकी पंक्तियाँ छूट जाएँगी): <b>'+unk.map(esc).join(', ')+'</b></div>':'');
+      Q('#dcup').classList.remove('hide');
+    }).catch(function(e){PARSED=null;pv.innerHTML='<div class="dcerr">❌ '+esc(e.message||e)+'</div>'});
+  };
+  Q('#dcup').onclick=doUpload;
+}
+function matchStore(s){
+  var n=function(x){return String(x).toUpperCase().replace(/^BIG ?MART[\s\-_:]*/,'').replace(/[^A-Z0-9]/g,'')},ns=n(s);
+  return OV.stores.some(function(m){return n(m)===ns&&ns});
+}
+function doUpload(){
+  if(!PARSED)return;var date=Q('#dcdt').value,label=Q('#dclb').value.trim()||('DISCOUNT '+date);if(!date){toast('तारीख चुनें',1);return}
+  var btn=Q('#dcup');btn.disabled=true;Q('#dcpgw').classList.remove('hide');
+  var rows=PARSED.rows,CH=700,tot=rows.length,done=0,un={},added=0;
+  var setp=function(t){Q('#dcpgb').style.width=Math.round(done*100/tot)+'%';Q('#dcpgt').textContent=t};
+  setp('शुरू हो रहा है…');
+  // store-wise sort so each store's rows stay together
+  rows=rows.slice().sort(function(a,b){a=String(a[0]).toUpperCase();b=String(b[0]).toUpperCase();return a<b?-1:a>b?1:0});
+  dcall('discAdminUpStart',DP,date,label).then(function(r){var id=r.id,i=0;
+    var step=function(){
+      if(i>=rows.length)return dcall('discAdminUpEnd',DP,id);
+      var part=rows.slice(i,i+CH);
+      return dcall('discAdminUpChunk',DP,id,part).then(function(x){added+=x.added;Object.keys(x.unmatched||{}).forEach(function(k){un[k]=(un[k]||0)+x.unmatched[k]});i+=CH;done=Math.min(i,tot);setp('अपलोड हो रहा है… '+done+' / '+tot);return step()});
+    };
+    return step().then(function(e){
+      closeM();OV=null;SUB='sheets';
+      var um=Object.keys(un);
+      toast('✅ शीट अपलोड हो गई — '+added+' पंक्तियाँ, '+e.stores+' स्टोर'+(um.length?' · '+um.length+' स्टोर नाम छूटे':''));
+      if(um.length)setTimeout(function(){bmAlert('⚠ इन स्टोर नामों का मिलान नहीं हुआ, इनकी पंक्तियाँ छूट गईं:\n'+um.join(', ')+'\n\nशीट में SITENAME ठीक करके दोबारा अपलोड करें।')},300);
+      window.rDC();
+    });
+  }).catch(function(e){btn.disabled=false;dfail(e)});
+}
+function bmAlert(m){try{alert(m)}catch(e){}}
+function template(){
+  ld().then(function(){
+    var H=['SITENAME','ICODE','DIV','SECT','DEPART','CAT-2','CAT-3','CAT-5','CAT-6','DES-1','DES-2','DES-4','RSP','LAST IN RATE','OFFER PRICE','STORE CLOSING STOCK QNTY','BARCODE (optional)'];
+    var S=[['BIG MART-HAJIPUR','A220587','WINTER','WINTERM','PYJAMA','VAIO','3950/12','XL','AW26_Q3','LOUNGE SET','OLIVE','FLEECE',499,270,349,5,''],['BIG MART-GAYA','A220601','WINTER','WINTERB','JACKET','ROCKY','2210/05','L','AW26_Q2','PUFFER','NAVY','NYLON',1299,700,799,6,'']];
+    var ws=XLSX.utils.aoa_to_sheet([H].concat(S));ws['!cols']=H.map(function(h,i){return {wch:i===0?24:Math.max(11,h.length+2)}});
+    var how=[['DISCOUNT SHEET — कैसे भरें'],[''],['1. हर लाइन = एक स्टोर का एक ICODE (साइज़+कलर वाला आइटम).'],['2. SITENAME वही लिखें जो स्टोर के नाम हैं (जैसे BIG MART-HAJIPUR).'],['3. ICODE वही जो टैग पर / सिस्टम में है — स्टोर इसी से स्कैन/सर्च करेगा.'],['4. RSP = MRP, OFFER PRICE = डिस्काउंट के बाद का रेट. (OFFER ≥ RSP हो तो "ऑफर नहीं" दिखेगा)'],['5. LAST IN RATE (cost) सिर्फ़ एडमिन के लिए है — स्टोर के फोन पर कभी नहीं जाता.'],['6. STORE CLOSING STOCK QNTY = स्टोर में कितने pcs हैं (ढूँढने का टारगेट + सेल ट्रैक का CL-STK).'],['7. BARCODE कॉलम optional है — सिर्फ़ तब भरें जब टैग का बारकोड ICODE से अलग हो.'],['8. नई तारीख की शीट = नया अपलोड (तारीख चुनकर). पुरानी शीट भी स्टोर को तारीख-वार दिखती रहेगी.'],['9. SECT के नाम (WINTERB, WINTERG, WINTERL, WINTERM) ही सेल ट्रैक की लाइनें बनते हैं.']];
+    var w2=XLSX.utils.aoa_to_sheet(how);w2['!cols']=[{wch:90}];
+    var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'DISCOUNT SHEET');XLSX.utils.book_append_sheet(wb,w2,'HOW TO');
+    XLSX.writeFile(wb,'DISCOUNT_SHEET_TEMPLATE.xlsx');
+  }).catch(function(){toast('Excel लाइब्रेरी लोड नहीं हुई — नेट चेक करें',1)});
+}
+/* ===== HUNT ===== */
+function chipsUp(){return '<div class="dcsub">'+OV.ups.filter(function(u){return u.status==='ACTIVE'}).map(function(u){return '<button class="'+(u.id===HUP?'on':'')+'" data-dc="hup" data-id="'+u.id+'">'+esc(dshort(u.date))+' · '+esc(u.label.slice(0,14))+'</button>'}).join('')+'</div>'}
+function vHunt(){
+  var el=Q('#t-discount');
+  var h=hdr('🔎 STOCK ढूँढना','कौन सा स्टोर कितना डिस्काउंट स्टॉक ढूँढ चुका है','<button class="btn" data-dc="hx">⬇ EXCEL</button><button class="btn" data-dc="ref">⟳</button>')+tabs();
+  if(!OV.ups.some(function(u){return u.status==='ACTIVE'})){el.innerHTML=h+'<div class="card" style="text-align:center;padding:30px">पहले "SHEETS" में डिस्काउंट शीट अपलोड करें।</div>';return}
+  h+=chipsUp();
+  if(!HU||HU.up.id!==HUP){el.innerHTML=h+'<div class="dcld">लोड हो रहा है…</div>';dcall('discAdminHunt',DP,HUP).then(function(r){HU=r;vHunt()}).catch(dfail);return}
+  var S=HU.stores.slice().sort(function(a,b){return (a.found/(a.need||1))-(b.found/(b.need||1))}),N=0,F=0,NF=0;
+  S.forEach(function(s){N+=s.need;F+=s.found;NF+=s.nf});
+  var done=S.filter(function(s){return s.need&&s.found>=s.need}).length;
+  h+='<div class="kpis"><div class="kpi"><small>कुल टारगेट</small><div>'+N.toLocaleString('en-IN')+'</div><span>pcs</span></div><div class="kpi"><small>मिल गए</small><div>'+(N?Math.round(F*100/N):0)+'%</div><span>'+F.toLocaleString('en-IN')+' pcs</span></div><div class="kpi"><small>बाकी</small><div>'+(N-F).toLocaleString('en-IN')+'</div><span>pcs ढूँढने हैं</span></div><div class="kpi"><small>"नहीं मिला"</small><div>'+NF+'</div><span>आइटम फ्लैग</span></div><div class="kpi"><small>पूरे स्टोर</small><div>'+done+'/'+S.length+'</div><span>100% मिल गया</span></div></div>';
+  h+='<div class="card"><div class="scroll"><table><thead><tr><th>स्टोर</th><th class="right">टारगेट</th><th class="right">मिले</th><th class="right">बाकी</th><th style="min-width:160px">प्रोग्रेस</th><th class="right">नहीं मिला</th><th>आख़िरी अपडेट</th></tr></thead><tbody>'+S.map(function(s){var p=s.need?Math.round(s.found*100/s.need):0;return '<tr class="click" data-dc="hs" data-s="'+esc(s.store)+'"><td><b>'+esc(pn(s.store))+'</b></td><td class="right">'+s.need+'</td><td class="right">'+s.found+'</td><td class="right">'+(s.need-s.found)+'</td><td><div class="pb"><i style="width:'+p+'%;background:'+(p>=100?'#16a34a':p>=50?'#2563eb':p>0?'#d97706':'#dc2626')+'"></i></div><small>'+p+'%</small></td><td class="right">'+(s.nf?'<span class="chip c-red">'+s.nf+'</span>':'—')+'</td><td><small>'+(s.last?esc(s.last.replace('T',' ')):'अभी शुरू नहीं')+'</small></td></tr>'}).join('')+'</tbody></table></div></div>';
+  var dm={};HU.deps.forEach(function(d){var k=d.div+' › '+d.dep;dm[k]=dm[k]||{n:0,f:0,nf:0};dm[k].n+=d.need;dm[k].f+=d.found;dm[k].nf+=d.nf});
+  var dk=Object.keys(dm).sort(function(a,b){return (dm[a].f/(dm[a].n||1))-(dm[b].f/(dm[b].n||1))});
+  h+='<div class="card"><h3>📦 DEPARTMENT-wise (सभी स्टोर मिलाकर)</h3><div class="bars">'+dk.map(function(k){var d=dm[k],p=d.n?Math.round(d.f*100/d.n):0;return '<div class="r"><span>'+esc(k)+'</span><div class="pb"><i style="width:'+p+'%;background:#1565C0"></i></div><b>'+p+'%</b><small>'+(d.n-d.f)+' बाकी'+(d.nf?' · '+d.nf+' नहीं मिला':'')+'</small></div>'}).join('')+'</div></div>';
+  el.innerHTML=h;
+}
+function huntStore(st){
+  busy(true);dcall('discAdminHuntStore',DP,HUP,st).then(function(r){busy(false);
+    var rows=r.rows.map(function(x){return {ic:x[0],div:x[1],sect:x[2],dep:x[3],brand:x[4],design:x[5],size:x[6],col:x[9],qty:x[13],got:x[15],nf:x[16]}});
+    var nf=rows.filter(function(x){return x.nf}),left=rows.filter(function(x){return !x.nf&&x.got<x.qty});
+    var dep={};rows.forEach(function(x){var k=x.div+' › '+x.dep;dep[k]=dep[k]||{n:0,f:0,nf:0};dep[k].n+=x.qty;dep[k].f+=x.nf?0:Math.min(x.got,x.qty);if(x.nf)dep[k].nf++});
+    var tb=function(a){return a.length?'<div class="scroll" style="max-height:260px"><table><thead><tr><th>ICODE</th><th>SECT › DEPART</th><th>BRAND · DESIGN</th><th>साइज़</th><th>कलर</th><th class="right">चाहिए</th><th class="right">मिले</th></tr></thead><tbody>'+a.slice(0,300).map(function(x){return '<tr><td><b>'+esc(x.ic)+'</b></td><td>'+esc(x.sect)+' › '+esc(x.dep)+'</td><td>'+esc(x.brand)+' · '+esc(x.design)+'</td><td>'+esc(x.size)+'</td><td>'+esc(x.col)+'</td><td class="right">'+x.qty+'</td><td class="right">'+x.got+'</td></tr>'}).join('')+'</tbody></table></div>':'<p style="color:#16a34a;font-weight:700">कुछ नहीं 🎉</p>'};
+    openM('<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><h2 style="margin:0;flex:1">🏬 '+esc(pn(st))+'</h2><button class="btn" onclick="closeM()">✕</button></div><h3>DEPARTMENT-wise</h3><div class="bars">'+Object.keys(dep).sort().map(function(k){var d=dep[k],p=d.n?Math.round(d.f*100/d.n):0;return '<div class="r"><span>'+esc(k)+'</span><div class="pb"><i style="width:'+p+'%;background:#1565C0"></i></div><b>'+p+'%</b><small>'+(d.n-d.f)+' बाकी'+(d.nf?' · '+d.nf+' नहीं मिला':'')+'</small></div>'}).join('')+'</div><h3 style="margin-top:14px;color:#b91c1c">❌ "नहीं मिला" ('+nf.length+')</h3>'+tb(nf)+'<h3 style="margin-top:14px">⏳ अभी ढूँढना बाकी ('+left.length+' आइटम)</h3>'+tb(left));
+  }).catch(dfail);
+}
+function huntExcel(){
+  busy(true);var sts=HU.stores.map(function(s){return s.store});
+  Promise.all([ld()].concat(sts.map(function(s){return dcall('discAdminHuntStore',DP,HUP,s).then(function(r){return {s:s,rows:r.rows}})}))).then(function(a){
+    busy(false);var all=a.slice(1),H=['STORE','ICODE','DIV','SECT','DEPART','BRAND','DESIGN','SIZE','COLOUR','RSP','OFFER','CHAHIYE','MILA','STATUS'];
+    var data=[H],sum=[['STORE','TARGET','MILA','BAAKI','ACH%','NAHI MILA ITEMS']];
+    all.forEach(function(z){var need=0,got=0,nf=0;z.rows.forEach(function(x){var q=x[13],g=x[16]?0:Math.min(x[15],q);need+=q;got+=g;if(x[16])nf++;data.push([z.s,x[0],x[1],x[2],x[3],x[4],x[5],x[6],x[9],x[11],x[12],q,g,x[16]?'NAHI MILA':g>=q?'MIL GAYA':g>0?'ADHURA':'BAAKI'])});sum.push([z.s,need,got,need-got,need?got/need:0,nf])});
+    var w1=XLSX.utils.aoa_to_sheet(sum),w2=XLSX.utils.aoa_to_sheet(data);w1['!cols']=[{wch:26},{wch:10},{wch:10},{wch:10},{wch:10},{wch:16}];w2['!cols']=H.map(function(){return {wch:13}});
+    var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,w1,'STORE SUMMARY');XLSX.utils.book_append_sheet(wb,w2,'ITEM STATUS');XLSX.writeFile(wb,'DISCOUNT_HUNT_'+HU.up.date+'.xlsx');
+  }).catch(function(e){busy(false);toast('Excel नहीं बना — '+dem(e),1)});
+}
+/* ===== SALE TRACK ===== */
+function hcls(p){return p==null?'hx':p>=100?'h4':p>=80?'h3':p>=50?'h2':p>=25?'h1':'h0'}
+function vSale(){
+  var el=Q('#t-discount');
+  var h=hdr('📈 SALE TRACK','स्टोर × तारीख: TGT, सेल, ACH% और बचा हुआ स्टॉक','<button class="btn" data-dc="tgt">🎯 TGT डालो</button><button class="btn gold" data-dc="trk">⬇ TRACKER EXCEL</button><button class="btn" data-dc="ref">⟳</button>')+tabs();
+  if(!SL){el.innerHTML=h+'<div class="dcld">लोड हो रहा है…</div>';dcall('discAdminSale',DP).then(function(r){SL=r;vSale()}).catch(dfail);return}
+  if(!SL.base){el.innerHTML=h+'<div class="card" style="text-align:center;padding:30px">पहले डिस्काउंट शीट अपलोड करें — उसके बाद सेल ट्रैक चालू होगा।</div>';return}
+  var D=SL.dates,T=SL.today,rows=SL.stores.map(function(s){
+    var sale=0,tg=0,fil=0,miss=0;
+    D.forEach(function(d){var c=s.days[d];if(c&&c.sale!=null){sale+=c.sale;fil++;if(c.tgt!=null)tg+=c.tgt}else if(d<T)miss++});
+    return {s:s,sale:sale,tg:tg,ach:tg?Math.round(sale*100/tg):null,rem:s.clTotal-sale,miss:miss,fil:fil};
+  });
+  var ranked=rows.filter(function(r){return r.ach!=null}).sort(function(a,b){return b.ach-a.ach});
+  var tdy=rows.filter(function(r){var c=r.s.days[T];return c&&c.sale!=null}).length;
+  var tS=0,tT=0,tC=0;rows.forEach(function(r){tS+=r.sale;tT+=r.tg;tC+=r.s.clTotal});
+  h+='<div class="kpis"><div class="kpi"><small>आज भरा</small><div>'+tdy+'/'+rows.length+'</div><span>स्टोर ने आज की सेल डाली</span></div><div class="kpi"><small>कुल सेल</small><div>'+tS.toLocaleString('en-IN')+'</div><span>pcs (बेसलाइन '+esc(dshort(SL.base.date))+' से)</span></div><div class="kpi"><small>ACH%</small><div>'+(tT?Math.round(tS*100/tT):0)+'%</div><span>TGT '+tT.toLocaleString('en-IN')+'</span></div><div class="kpi"><small>REMAINING</small><div>'+(tC-tS).toLocaleString('en-IN')+'</div><span>/ '+tC.toLocaleString('en-IN')+' pcs</span></div></div>';
+  if(ranked.length>2)h+='<div class="dclead">'+ranked.slice(0,3).map(function(r,i){return '<span class="t">'+['🥇','🥈','🥉'][i]+' '+esc(pn(r.s.store))+' '+r.ach+'%</span>'}).join('')+ranked.slice(-3).reverse().map(function(r){return '<span class="b">⚠ '+esc(pn(r.s.store))+' '+r.ach+'%</span>'}).join('')+'</div>';
+  h+='<div class="dcsc"><table><thead><tr><th>स्टोर</th><th>CL-STK</th><th>SALE</th><th>REMAIN</th><th>ACH%</th>'+D.map(function(d){return '<th'+(d===T?' style="background:#E53935!important"':'')+'>'+esc(dshort(d))+'</th>'}).join('')+'</tr></thead><tbody>';
+  rows.forEach(function(r){
+    h+='<tr><td>'+esc(pn(r.s.store))+(r.miss?' <span class="chip c-red">'+r.miss+'❌</span>':'')+'</td><td>'+r.s.clTotal+'</td><td><b>'+r.sale+'</b></td><td>'+r.rem+'</td><td class="'+hcls(r.ach)+'" style="font-weight:800">'+(r.ach==null?'—':r.ach+'%')+'</td>';
+    D.forEach(function(d){var c=r.s.days[d],txt,cl;
+      if(c&&c.sale!=null){var p=c.tgt?Math.round(c.sale*100/c.tgt):null;txt=p==null?c.sale:p+'%';cl=p==null?'hn':hcls(p)}
+      else if(c&&c.tgt!=null){txt=d<T?'❌':'⏳';cl=d<T?'h0':'hn'}
+      else{txt=d<T?'❌':'';cl=d<T?'h0':'hx'}
+      h+='<td class="c '+cl+'" data-dc="cell" data-s="'+esc(r.s.store)+'" data-d="'+d+'" title="'+(c?('TGT '+(c.tgt==null?'—':c.tgt)+' · SALE '+(c.sale==null?'—':c.sale)):'')+'">'+txt+'</td>'});
+    h+='</tr>'});
+  h+='</tbody></table></div><div class="legend" style="margin-top:8px"><span><i style="background:#bbf7d0"></i>100%+</span><span><i style="background:#d9f99d"></i>80–99%</span><span><i style="background:#fde68a"></i>50–79%</span><span><i style="background:#fecaca"></i>25–49%</span><span><i style="background:#fee2e2"></i>&lt;25% / ❌ नहीं भरा</span><span>सेल पर क्लिक = TGT / सेल बदलें</span></div>';
+  el.innerHTML=h;
+}
+function cellEdit(store,d){
+  var s=SL.stores.filter(function(x){return x.store===store})[0],c=s.days[d]||{tgt:null,sale:null,sects:null};
+  openM('<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><h2 style="margin:0;flex:1">'+esc(pn(store))+' · '+esc(dshort(d))+'</h2><button class="btn" onclick="closeM()">✕</button></div><label style="font-size:12px;font-weight:700">TGT (pcs)</label><input id="dctg" class="dcin" inputmode="numeric" value="'+(c.tgt==null?'':c.tgt)+'" placeholder="जैसे 40"><h3 style="margin:14px 0 6px">SECT-wise सेल'+(c.staff?' <small style="color:#64748b">(भरा: '+esc(c.staff)+')</small>':'')+'</h3><div class="dcfl">'+SL.sects.filter(function(k){return s.cl[k]!=null}).map(function(k){return '<div><label style="font-size:12px;font-weight:700">'+esc(k)+' <span style="color:#64748b">(स्टॉक '+s.cl[k]+')</span></label><input class="dcin dcsv" data-k="'+esc(k)+'" inputmode="numeric" value="'+(c.sects&&c.sects[k]!=null?c.sects[k]:'')+'"></div>'}).join('')+'</div><button class="btn b" id="dcsave" style="width:100%;margin-top:14px;padding:12px;font-size:15px">💾 सेव करो</button>');
+  Q('#dcsave').onclick=function(){
+    var tg=Q('#dctg').value.trim(),sv={},any=false;document.querySelectorAll('.dcsv').forEach(function(i){if(i.value.trim()!==''){sv[i.getAttribute('data-k')]=+i.value;any=true}});
+    busy(true);var ps=[dcall('discAdminTgt',DP,[{date:d,store:store,tgt:tg}])];
+    if(any||c.sale!=null)ps.push(dcall('discAdminSaleSave',DP,store,d,sv));
+    Promise.all(ps).then(function(){busy(false);closeM();toast('✅ सेव हो गया');SL=null;vSale()}).catch(dfail)};
+}
+function tgtTool(){
+  var dts=SL&&SL.dates.length?SL.dates:[OV.today];
+  openM('<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><h2 style="margin:0;flex:1">🎯 TGT डालो</h2><button class="btn" onclick="closeM()">✕</button></div><h3>1) सब स्टोर्स के लिए एक जैसा</h3><div class="dcfl"><div><label style="font-size:12px;font-weight:700">से</label><input type="date" id="dcf" class="dcin" value="'+OV.today+'"></div><div><label style="font-size:12px;font-weight:700">तक</label><input type="date" id="dct" class="dcin" value="'+OV.today+'"></div><div><label style="font-size:12px;font-weight:700">TGT (pcs / स्टोर / दिन)</label><input id="dcv" class="dcin" inputmode="numeric" placeholder="40"></div></div><button class="btn b" id="dcall" style="margin-top:8px">सब स्टोर्स में लगाओ</button><h3 style="margin:18px 0 6px">2) Excel से (स्टोर-वार अलग TGT)</h3><div class="dcnote">आपका <b>TRACKER</b> (STORE SUMMARY शीट वाला) सीधे चलेगा, या TEMPLATE: SITENAME + तारीखों के कॉलम।</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="dctpl">⬇ TGT TEMPLATE</button><div class="dcdrop" style="flex:1;min-width:200px;padding:10px"><input type="file" id="dcxf" accept=".xlsx,.xls,.csv"><b>📄 TGT फ़ाइल चुनें</b></div></div><div id="dcxr"></div>');
+  Q('#dcall').onclick=function(){var f=Q('#dcf').value,t=Q('#dct').value,v=Q('#dcv').value.trim();if(!f||!t||v===''||f>t){toast('तारीख और TGT ठीक से भरें',1);return}
+    var L=[],d=f,g=0;while(d<=t&&g++<60){OV.stores.forEach(function(s){L.push({date:d,store:s,tgt:v})});var x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+1);d=x.toISOString().slice(0,10)}
+    sendTgt(L)};
+  Q('#dctpl').onclick=function(){ld().then(function(){var days=[],x=new Date(OV.today+'T00:00:00Z');for(var i=0;i<14;i++){days.push(x.toISOString().slice(0,10));x.setUTCDate(x.getUTCDate()+1)}
+    var aoa=[['SITENAME'].concat(days)];OV.stores.forEach(function(s){aoa.push([s].concat(days.map(function(){return ''})))});var ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:26}].concat(days.map(function(){return {wch:11}}));var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'TGT');XLSX.writeFile(wb,'TGT_TEMPLATE.xlsx')})};
+  Q('#dcxf').onchange=function(){var f=this.files[0];if(!f)return;var out=Q('#dcxr');out.innerHTML='<div class="dcld" style="padding:10px">पढ़ रहा हूँ…</div>';
+    ld().then(function(){return f.arrayBuffer()}).then(function(b){var L=parseTgt(XLSX.read(b,{type:'array',cellDates:true}));if(!L.length)throw new Error('कोई TGT नहीं मिला');
+      out.innerHTML='<div class="dcnote">✅ '+L.length+' TGT मिले। (नाम न मिलने वाले स्टोर छूट जाएँगे)</div><button class="btn b" id="dcsend">⬆ ये TGT सेव करो</button>';Q('#dcsend').onclick=function(){sendTgt(L)}}).catch(function(e){out.innerHTML='<div class="dcerr">❌ '+esc(e.message||e)+'</div>'})};
+}
+function iso(v){
+  if(v instanceof Date){return new Date(v.getTime()+(5.5*3600e3)).toISOString().slice(0,10)}
+  if(typeof v==='number'&&v>40000&&v<60000){return new Date(Math.round((v-25569)*864e5)).toISOString().slice(0,10)}
+  var s=String(v||'').trim(),m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return m[1]+'-'+m[2]+'-'+m[3];
+  m=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);if(m)return m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2);
+  return '';
+}
+function parseTgt(wb){
+  var L=[];
+  wb.SheetNames.forEach(function(sn){
+    var rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:'',raw:true});
+    var hr=-1;for(var i=0;i<Math.min(rows.length,12);i++){if(rows[i].some(function(c){return nrm(c)==='SITENAME'})){hr=i;break}}
+    if(hr<0)return;
+    var head=rows[hr],above=hr>0?rows[hr-1]:[],tracker=head.some(function(c){return nrm(c)==='TGTQNTY'}),sc=head.findIndex(function(c){return nrm(c)==='SITENAME'}),cols=[];
+    if(tracker){
+      // tracker me date sirf block ke pehle column me hota he — forward-fill
+      cols=[];var last='';head.forEach(function(c,j){var d=iso(above[j]);if(d)last=d;if(nrm(c)==='TGTQNTY'&&last)cols.push({j:j,d:last})});
+    }else head.forEach(function(c,j){var d=iso(c);if(d)cols.push({j:j,d:d})});
+    for(var r=hr+1;r<rows.length;r++){var st=String(rows[r][sc]||'').trim();if(!st)continue;cols.forEach(function(c){var v=rows[r][c.j];if(v===''||v==null||isNaN(Number(v)))return;L.push({date:c.d,store:st,tgt:Number(v)})})}
+  });
+  return L;
+}
+function sendTgt(L){
+  busy(true);var i=0,saved=0;
+  var step=function(){if(i>=L.length)return Promise.resolve();return dcall('discAdminTgt',DP,L.slice(i,i+1500)).then(function(r){saved+=r.saved;i+=1500;return step()})};
+  step().then(function(){busy(false);closeM();toast('✅ '+saved+' TGT सेव हो गए');SL=null;SUB='sale';window.rDC()}).catch(dfail);
+}
+/* ----- tracker excel (aapka 3-sheet format) ----- */
+function colL(n){var s='';n++;while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+function trackerExcel(){
+  if(!SL||!SL.base){toast('पहले शीट अपलोड करें',1);return}
+  ld().then(function(){
+    var D=SL.dates,T=SL.today,S=SL.stores,sects=SL.sects,wb=XLSX.utils.book_new();
+    var dt=function(d){return {t:'d',v:new Date(d+'T00:00:00Z'),z:'d-mmm'}};
+    // --- SUMMARY
+    var a1=[[{t:'s',v:'SITENAME'},null].concat(D.map(dt)),[]];
+    S.forEach(function(s){a1.push([s.store,null].concat(D.map(function(d){var c=s.days[d];return c&&c.sale!=null?'✅':'❌'})))});
+    var w1=XLSX.utils.aoa_to_sheet(a1,{cellDates:true});w1['!cols']=[{wch:26},{wch:1}].concat(D.map(function(){return {wch:8}}));
+    // --- STORE SUMMARY : har date 4 data + 1 gap
+    var a2=[[],['SITENAME','CL-STK QNTY',null],[]],merges=[];
+    D.forEach(function(d,k){var c0=3+k*5;a2[0][c0]=dt(d);merges.push({s:{r:0,c:c0},e:{r:0,c:c0+3}});a2[1][c0]='TGT QNTY';a2[1][c0+1]='ACT SALE QNTY';a2[1][c0+2]='ACH%';a2[1][c0+3]='REMAING QNTY'});
+    S.forEach(function(s,i){var r=3+i,row=[s.store,s.clTotal,null],cum=0;
+      D.forEach(function(d,k){var c=s.days[d]||{},c0=3+k*5,sale=c.sale==null?0:c.sale;cum+=sale;
+        row[c0]=c.tgt==null?'':c.tgt;row[c0+1]=sale;row[c0+2]={t:'n',v:c.tgt?sale/c.tgt:0,f:'IFERROR('+colL(c0+1)+(r+1)+'/'+colL(c0)+(r+1)+',0)',z:'0%'};row[c0+3]={t:'n',v:s.clTotal-cum,f:'B'+(r+1)+'-SUM('+D.map(function(x,q){return colL(3+q*5+1)+(r+1)}).slice(0,k+1).join(',')+')'}});
+      a2.push(row)});
+    var w2=XLSX.utils.aoa_to_sheet(a2,{cellDates:true});w2['!merges']=merges;w2['!cols']=[{wch:26},{wch:11},{wch:1}];
+    // --- STORE DIV WISE : har date 2 data + 1 gap
+    var a3=[[],['SITENAME','SECT','CL-STK QNTY',null],[]],m3=[];
+    D.forEach(function(d,k){var c0=4+k*3;a3[0][c0]=dt(d);m3.push({s:{r:0,c:c0},e:{r:0,c:c0+1}});a3[1][c0]='ACT SALE QNTY';a3[1][c0+1]='REMAING QNTY'});
+    S.forEach(function(s){sects.filter(function(k){return s.cl[k]!=null}).forEach(function(k){var r=a3.length,row=[s.store,k,s.cl[k],null],cum=0;
+      D.forEach(function(d,q){var c=s.days[d],v=c&&c.sects&&c.sects[k]!=null?c.sects[k]:0,c0=4+q*3;cum+=v;row[c0]=v;row[c0+1]=s.cl[k]-cum});a3.push(row)})});
+    var w3=XLSX.utils.aoa_to_sheet(a3,{cellDates:true});w3['!merges']=m3;w3['!cols']=[{wch:26},{wch:10},{wch:11},{wch:1}];
+    XLSX.utils.book_append_sheet(wb,w1,'SUMMARY');XLSX.utils.book_append_sheet(wb,w2,'STORE SUMMARY');XLSX.utils.book_append_sheet(wb,w3,'STORE DIV WISE');
+    XLSX.writeFile(wb,'DISCOUNT_SALE_TRACKER_'+T+'.xlsx',{cellDates:true});
+  }).catch(function(e){toast('Excel नहीं बना — '+dem(e),1)});
+}
+/* ===== events ===== */
+Q('#t-discount').addEventListener('click',function(e){
+  var b=e.target.closest('[data-dc]');if(!b)return;var a=b.getAttribute('data-dc'),id=b.getAttribute('data-id');
+  if(a==='sub'){SUB=b.getAttribute('data-v');window.rDC()}
+  else if(a==='ref')refresh();
+  else if(a==='new')newSheet();
+  else if(a==='tpl')template();
+  else if(a==='hunt'){HUP=id;HU=null;SUB='hunt';window.rDC()}
+  else if(a==='hup'){HUP=id;HU=null;vHunt()}
+  else if(a==='hs')huntStore(b.getAttribute('data-s'));
+  else if(a==='hx')huntExcel();
+  else if(a==='base'){busy(true);dcall('discAdminBase',DP,id).then(function(){busy(false);toast('⭐ बेसलाइन बदल गई');refresh()}).catch(dfail)}
+  else if(a==='st'){var v=b.getAttribute('data-v');busy(true);dcall('discAdminUpStatus',DP,id,v).then(function(){busy(false);toast(v==='CLOSED'?'शीट बंद — स्टोर को नहीं दिखेगी':'शीट फिर चालू');refresh()}).catch(dfail)}
+  else if(a==='del')bmConfirm('यह शीट हटानी है?\nस्टोर्स का "मिल गया" डेटा भी इस शीट का हट जाएगा। यह वापस नहीं आएगा।',function(){busy(true);dcall('discAdminUpDelete',DP,id).then(function(){busy(false);toast('हटा दिया');refresh()}).catch(dfail)},null,{yes:'हाँ हटाएँ',no:'नहीं',title:'पक्का हटाएँ?'});
+  else if(a==='cell')cellEdit(b.getAttribute('data-s'),b.getAttribute('data-d'));
+  else if(a==='tgt')tgtTool();
+  else if(a==='trk')trackerExcel();
 });
 })();
 </script>
